@@ -1,9 +1,8 @@
 import React from "react";
-import LinkList from "./LinkList"
+import PropTypes from "prop-types";
+import LinkList from "./LinkList";
 
-function Navbar({menuLinks, brand}) {
-
-
+function Navbar({ menuLinks, brand }) {
     return (
         <nav className="navbar navbar-expand-sm navbar-dark bg-dark" aria-label="Third navbar example">
             <div className="container-fluid">
@@ -23,6 +22,16 @@ function Navbar({menuLinks, brand}) {
             </div>
         </nav>
     );
+}
+
+Navbar.propTypes = {
+    brand: PropTypes.string.isRequired,
+    menuLinks: PropTypes.arrayOf(
+        PropTypes.shape({
+            text: PropTypes.string.isRequired,
+            href: PropTypes.string.isRequired
+        })
+    ).isRequired
 };
 
 export default Navbar;
